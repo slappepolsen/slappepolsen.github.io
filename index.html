@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Publish: git add styles.css index.html && git commit -m "Latest site updates" && git push origin main -->
+<!-- Publish: git add styles.css index.html images && git commit -m "Latest site updates" && git push origin main -->
 <html lang="en">
 <head>
   <!-- head -->
@@ -10,11 +10,25 @@
   <link rel="icon" href="/images/logo-v6_2.png?v=8" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="/images/logo-v6_2.png?v=9">
 
-  <link rel="stylesheet" href="styles.css?v=66">
+  <link rel="stylesheet" href="styles.css?v=67">
+  <script>
+    // pick the theme before the page paints: saved choice first, else the system setting
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
 </head>
 <body>
   <!-- logo -->
   <header>
+    <label class="theme-switch">
+      <input type="checkbox" id="theme-toggle">
+      <span class="track"></span>
+      Dark mode
+    </label>
     <h1>SP <span>archive</span></h1>
     <p>Archive of my subbed scenes, the apps I made so you can do the same, and more!</p>
     <p><b>Bookmark this page so you don’t lose it!</b></p>
@@ -33,10 +47,10 @@
         <article class="ship-card ship-card--new">
           <div class="ship-content">
             <h3>
-              <img class="ship-name" src="/images/ships/me.png?v=dark" alt="" width="259" height="21" decoding="async">
+              <img class="ship-name" src="/images/ships/me.png?v=2" alt="" width="259" height="21" decoding="async">
               <span class="new">NEW!</span>
             </h3>
-            <img class="ship-show" src="/images/shows/rs.png?v=dark" alt="" width="182" height="24" decoding="async">
+            <img class="ship-show" src="/images/shows/rs.png?v=2" alt="" width="182" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -49,10 +63,10 @@
         <article class="ship-card ship-card--new">
           <div class="ship-content">
             <h3>
-              <img class="ship-name" src="/images/ships/la.png?v=dark" alt="" width="224" height="22" decoding="async">
+              <img class="ship-name" src="/images/ships/la.png?v=2" alt="" width="224" height="22" decoding="async">
               <span class="new">NEW!</span>
             </h3>
-            <img class="ship-show" src="/images/shows/la.png?v=dark" alt="" width="296" height="24" decoding="async">
+            <img class="ship-show" src="/images/shows/la.png?v=2" alt="" width="296" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -64,8 +78,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/rs.png?v=dark" alt="" width="280" height="20" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/rs.png?v=dark" alt="" width="182" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/rs.png?v=2" alt="" width="280" height="20" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/rs.png?v=2" alt="" width="182" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Google Drive folders by episode range">
@@ -81,8 +95,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/lm.png?v=dark" alt="" width="214" height="21" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/lm.png?v=dark" alt="" width="231" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/lm.png?v=2" alt="" width="214" height="21" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/lm.png?v=2" alt="" width="231" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -94,8 +108,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/jm.png?v=dark" alt="" width="320" height="20" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/jm.png?v=dark" alt="" width="158" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/jm.png?v=2" alt="" width="320" height="20" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/jm.png?v=2" alt="" width="158" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -107,16 +121,16 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/fl.png?v=dark" alt="" width="298" height="41" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/fl.png?v=dark" alt="" width="126" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/fl.png?v=2" alt="" width="298" height="41" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/fl.png?v=2" alt="" width="126" height="24" decoding="async">
             <a href="https://x.com/messages/compose?recipient_id=1687460884883365888" class="button" target="_blank" rel="noopener noreferrer">DM me</a>
           </div>
         </article>
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/lj.png?v=dark" alt="" width="297" height="21" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/tg.png?v=dark" alt="" width="93" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/lj.png?v=2" alt="" width="297" height="21" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/tg.png?v=2" alt="" width="93" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Episode compilations">
@@ -136,8 +150,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/ah.png?v=dark" alt="" width="270" height="20" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/ah.png?v=dark" alt="" width="28" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/ah.png?v=2" alt="" width="270" height="20" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/ah.png?v=2" alt="" width="28" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -149,8 +163,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/jv.png?v=dark" alt="" width="320" height="20" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/jv.png?v=dark" alt="" width="36" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/jv.png?v=2" alt="" width="320" height="20" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/jv.png?v=2" alt="" width="36" height="24" decoding="async">
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
               <div class="ship-archive-stack" role="group" aria-label="Subbed clips archive">
@@ -162,8 +176,8 @@
 
         <article class="ship-card">
           <div class="ship-content">
-            <h3><img class="ship-name" src="/images/ships/cb.png?v=dark" alt="" width="311" height="21" decoding="async"></h3>
-            <img class="ship-show" src="/images/shows/cb.png?v=dark" alt="" width="142" height="24" decoding="async">
+            <h3><img class="ship-name" src="/images/ships/cb.png?v=2" alt="" width="311" height="21" decoding="async"></h3>
+            <img class="ship-show" src="/images/shows/cb.png?v=2" alt="" width="142" height="24" decoding="async">
             <p class="ship-meta">Pre-dating era (739–843) from me & their dating era (844-1430) by @itsoiise. We have stopped subbing this ship in protest.</p>
             <details class="ship-archive">
               <summary class="ship-archive-summary">show links</summary>
@@ -215,5 +229,44 @@
   <footer>
     <p>Built with ❤️ Hosted on GitHub Pages</p>
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var system = window.matchMedia("(prefers-color-scheme: dark)");
+      var imgs = document.querySelectorAll(".ship-name, .ship-show");
+
+      // light mode: /images/ships/xx.png, dark mode: /images/ships/dark/xx.png
+      imgs.forEach(function (img) {
+        var path = img.getAttribute("src");
+        img.dataset.light = path;
+        img.dataset.dark = path.replace(/\/images\/(ships|shows)\//, "/images/$1/dark/").replace(/\?.*$/, "?v=2");
+      });
+
+      function apply(theme) {
+        root.dataset.theme = theme;
+        toggle.checked = theme === "dark";
+        imgs.forEach(function (img) {
+          var want = img.dataset[theme];
+          if (img.getAttribute("src") !== want) img.setAttribute("src", want);
+        });
+      }
+
+      apply(root.dataset.theme);
+
+      toggle.addEventListener("change", function () {
+        var theme = toggle.checked ? "dark" : "light";
+        try { localStorage.setItem("theme", theme); } catch (e) {}
+        apply(theme);
+      });
+
+      // follow the system setting until a choice has been saved
+      system.addEventListener("change", function (e) {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e2) {}
+        if (!saved) apply(e.matches ? "dark" : "light");
+      });
+    })();
+  </script>
 </body>
 </html>
