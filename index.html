@@ -1,18 +1,16 @@
 <!DOCTYPE html>
-<!-- Publish: git add styles.css index.html images && git commit -m "Latest site updates" && git push origin main -->
+<!-- Publish: git add styles.css index.html theme.js images && git commit -m "Latest site updates" && git push origin main -->
 <html lang="en">
 <head>
-  <!-- head -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noimageindex">
   <title>SP Landing</title>
   <link rel="icon" href="/images/logo-v6_2.png?v=8" type="image/png" sizes="1024x1024">
   <link rel="apple-touch-icon" href="/images/logo-v6_2.png?v=9">
-
   <link rel="stylesheet" href="styles.css?v=68">
   <script>
-    // pick the theme before the page paints: saved choice first, else the system setting
+    // set theme early so there's no white flash
     (function () {
       var saved = null;
       try { saved = localStorage.getItem("theme"); } catch (e) {}
@@ -22,7 +20,6 @@
   </script>
 </head>
 <body>
-  <!-- logo -->
   <header>
     <label class="theme-switch">
       <input type="checkbox" id="theme-toggle">
@@ -30,19 +27,18 @@
       Dark mode
     </label>
     <h1>SP <span>archive</span></h1>
-    <p>Archive of my subbed scenes, the apps I made so you can do the same, and more!</p>
-    <p><b>Bookmark this page so you don’t lose it!</b></p>
+    <p>My subbed scenes, plus the tools I use to make them (so you can make your own).</p>
+    <p><b>Bookmark this, links change!</b></p>
   </header>
 
-  <!-- main -->
   <main>
     <blockquote class="page-note">
-      <p>I’m not comfortable with people reuploading or repurposing my subbed scenes. Please watch them, don't reuse them elsewhere. Want scenes for edits? Use <a href="#app">my app</a>.</p>
+      <p>Please don't reupload or repost my subbed scenes anywhere. They're here to watch. If you need clips for edits, grab <a href="#app">the app</a> and sub them yourself.</p>
     </blockquote>
-    <!-- ships -->
+
     <section id="ships" class="section">
       <h2>Ships</h2>
-      <p class="section-intro">This is the menu of what I have subbed. This site doesn’t host files.</p>
+      <p class="section-intro">Everything I've subbed so far. Files live on Drive/MEGA, not here.</p>
       <div class="ship-grid">
         <article class="ship-card ship-card--new">
           <div class="ship-content">
@@ -188,85 +184,42 @@
             </details>
           </div>
         </article>
-
       </div>
     </section>
 
-    <!-- dm -->
     <section id="dm" class="section">
-      <h2>Want something?</h2>
-      <p>Just <a href="https://x.com/messages/compose?recipient_id=1687460884883365888" target="_blank" rel="noopener noreferrer">send me a DM</a> with the ship you’d like and I’ll get back to you!</p>
+      <h2>Looking for something?</h2>
+      <p><a href="https://x.com/messages/compose?recipient_id=1687460884883365888" target="_blank" rel="noopener noreferrer">DM me</a> and tell me which ship.</p>
     </section>
 
-    <!-- apps -->
     <section id="app" class="section">
-      <h2>Things I made</h2>
+      <h2>Stuff I made</h2>
       <h3>SP Workshop</h3>
-      <p>Free open-source app that helps you work with subtitles for videos locally, on your own machine. You don't need to know complex tools or the command line. Just install it, open it, and click buttons. Some of the features are:</p>
+      <p>Free, open source subtitle app that runs on your own computer. No command line, no ffmpeg wrangling. You install it and click through. It can:</p>
       <ul>
-        <li>Pull subtitles out of video files and translate them into another language</li>
-        <li>Burn-in subtitles back into the video so they permanently show on screen</li>
-        <li>Auto-transcription to draft subtitles from audio when none exist</li>
+        <li>rip subs out of a video and translate them</li>
+        <li>burn subs into the video (hardsubs)</li>
+        <li>transcribe the audio when there are no subs at all</li>
       </ul>
-      <p><a href="https://github.com/slappepolsen/sp-workshop" class="button" target="_blank" rel="noopener noreferrer">view on GitHub</a></p>
+      <p><a href="https://github.com/slappepolsen/sp-workshop" class="button" target="_blank" rel="noopener noreferrer">GitHub</a></p>
 
       <h3>ao3html<span>2</span>epub</h3>
-      <p>Turns an AO3 fic that you downloaded as HTML into an EPUB, right in your browser. Since the great outage of October 2026, AO3 only offers downloads as HTML, so this makes them into e-books again.</p>
-      <p><a href="https://slappepolsen.github.io/ao3html2epub/" class="button">open ao3html2epub</a></p>
+      <p>Since the October 2026 outage AO3 only lets you download fics as HTML. Drop the HTML file in here and you get an EPUB back. Runs in your browser.</p>
+      <p><a href="https://slappepolsen.github.io/ao3html2epub/" class="button">Open</a></p>
 
       <h3>Ici tout commence data</h3>
-      <p>Cast appearances, arrivals, departures and viewership numbers for <em>Ici tout commence</em>, tracked episode appearance dating from season 4 onwards.</p>
-      <p><a href="/itc-credits" class="button">open Ici tout commence data</a></p>
+      <p>Who's in which episode of <em>Ici tout commence</em>, who joined and left when, and the ratings. Season 4 onwards.</p>
+      <p><a href="/itc-credits" class="button">Open</a></p>
 
       <h3>Roxara Wiki</h3>
-      <p>Roxane and Sara have been around for a super long time in <em>Demain nous appartient</em>, so this is my effort to structure their story. Available in English, French, Spanish, Portuguese and German.</p>
-      <p><a href="/roxara" class="button">open </a></p>
+      <p>Roxane and Sara's whole storyline in <em>Demain nous appartient</em>, sorted out in one place, because it's been years. In English, French, Spanish, Portuguese and German.</p>
+      <p><a href="/roxara" class="button">Open</a></p>
     </section>
-
   </main>
 
-  <!-- footer -->
   <footer>
-    <p>Built with ❤️ Hosted on GitHub Pages</p>
+    <p>Hosted on GitHub Pages</p>
   </footer>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var toggle = document.getElementById("theme-toggle");
-      var system = window.matchMedia("(prefers-color-scheme: dark)");
-      var imgs = document.querySelectorAll(".ship-name, .ship-show");
-
-      // light mode: /images/ships/xx.png, dark mode: /images/ships/dark/xx.png
-      imgs.forEach(function (img) {
-        var path = img.getAttribute("src");
-        img.dataset.light = path;
-        img.dataset.dark = path.replace(/\/images\/(ships|shows)\//, "/images/$1/dark/");
-      });
-
-      function apply(theme) {
-        root.dataset.theme = theme;
-        toggle.checked = theme === "dark";
-        imgs.forEach(function (img) {
-          var want = img.dataset[theme];
-          if (img.getAttribute("src") !== want) img.setAttribute("src", want);
-        });
-      }
-
-      apply(root.dataset.theme);
-
-      toggle.addEventListener("change", function () {
-        var theme = toggle.checked ? "dark" : "light";
-        try { localStorage.setItem("theme", theme); } catch (e) {}
-        apply(theme);
-      });
-
-      // follow the system setting until a choice has been saved
-      system.addEventListener("change", function (e) {
-        var saved = null;
-        try { saved = localStorage.getItem("theme"); } catch (e2) {}
-        if (!saved) apply(e.matches ? "dark" : "light");
-      });
-    })();
-  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
